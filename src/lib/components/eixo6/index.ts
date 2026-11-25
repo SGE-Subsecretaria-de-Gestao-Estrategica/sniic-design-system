@@ -44,7 +44,7 @@ export { default as BarraParticaoChart } from './BarraParticaoChart.svelte';
 export * from './steps.js';
 
 export type * from './data.js';
-export { createBreakScale, paddedExtent, responsiveMargin } from './scales.js';
+export { createBreakScale, paddedExtent, responsiveMargin, sequentialRamp, seriesColors } from './scales.js';
 export type { BreakScale } from './scales.js';
 export type {
 	ChartStep,
