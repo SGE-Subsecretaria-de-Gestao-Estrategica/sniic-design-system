@@ -166,7 +166,10 @@ export function sequentialRamp(palette: PaletteLike, n: number): string[] {
 
 /**
  * One colour per series, in order, from the pillar's categorical palette —
- * its three hues first, then their lightness variants.
+ * its three hues first, then their lightness variants. The series charts
+ * (fitas, faixas, linhas por série…) colour their `keys` with this when no
+ * `colors` is given, so an app can match a legend, chip or table to the chart:
+ * `seriesColors(getPillarTheme(pillarId).palette, keys.length)`.
  */
 export function seriesColors(palette: PaletteLike, n: number): string[] {
 	const base = palette.categorical?.length ? palette.categorical
