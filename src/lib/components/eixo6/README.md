@@ -1,6 +1,6 @@
 # Gráficos interativos controlados por etapa
 
-Dezessete gráficos nascidos no Eixo 6 e hoje a referência para os demais:
+Dezoito gráficos nascidos no Eixo 6 e hoje a referência para os demais:
 interativos, acessíveis e prontos para scrollytelling. Os nomes dizem a
 **forma**, não o tema — o texto e os dados da publicação entram por prop, a
 partir do projeto que consome o pacote.
@@ -23,6 +23,7 @@ partir do projeto que consome o pacote.
 | `CristasDensidadeChart` | Cristas de densidade partidas por uma referência; além dela a cor se aprofunda. | `CristaDensidade` — `{ label, note?, density, value? }` |
 | `MapaUfChart` | Coroplético por UF na malha do IBGE, classes na rampa sequencial do pilar. | `MapaUfValor` — `{ uf, value }` + `breaks` |
 | `MapaMunicipiosChart` | O território em cinza e só os `top` (10) maiores municípios destacados, numerados, com o ranking ao lado; `zoomTo` voa até um ou mais municípios, para scrollytelling. Com `breaks`, vira mosaico: todos os municípios na cor da classe, com legenda e a divisão por UF no tooltip (etapas de `MAPA_CLASSES_STEPS`). A malha municipal entra por prop (não vem no pacote). | `values: Record<código IBGE, number>` + `names` + `mesh` (+ `breaks`, `classLabels` no mosaico) |
+| `MapaHexagonalClassesChart` | O Brasil esquemático em hexágonos, uma célula por UF na cor da classe do seu valor, com sigla e valor dentro; mesmas props e etapas do `MapaUfChart` (`MAPA_CLASSES_STEPS`), para o host trocar um pelo outro. | `MapaUfValor` — `{ uf, value }` + `breaks` |
 | `MapaHexagonalChart` | O Brasil esquemático em hexágonos, duas `CapsuleBar` por UF e uma linha de referência; quem a supera ganha o ponto de destaque. | `MapaHexagonalValor` — `{ uf, a, b }` + `reference` |
 | `MapaHexagonalLegenda` | A legenda do mapa hexagonal, num componente à parte: uma célula de amostra com setas até o texto que explica cada elemento. O host a põe onde quiser. | `reference` + `texto: Partial<MapaHexagonalLegendaTexto>` |
 | `BolhasComparadasChart` | A mesma repartição em dois escopos — o grupo e a referência (hachurada) —, lado a lado. | `BolhasComparadasDatum` — `{ scope: 'grupo' \| 'referencia', category, share }` |

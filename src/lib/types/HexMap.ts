@@ -42,6 +42,8 @@ export type HexChoroplethProps<D> = LayoutComponentProps<
   emptyFill?: string;
   tileStroke?: string;
   tileStrokeWidth?: number;
+  /** Tile and labels together, e.g. to dim what is out of a highlight. */
+  tileOpacity?: ChoroplethTileStyle<D, number | undefined>;
 
   // Labels (theme roles: `categoryLabel` for the UF, `valueLabel`)
   showNames?: boolean;

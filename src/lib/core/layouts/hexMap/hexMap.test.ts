@@ -76,6 +76,21 @@ describe("choroplethLayout", () => {
     expect(layout.data.map((d) => d.step)).toEqual([0, 1, 2]);
   });
 
+  it("cuts the steps at the given breaks", () => {
+    const layout = choroplethLayout(rows, {
+      ...config,
+      steps: 9,
+      breaks: [1, 5],
+    });
+    expect(layout.steps).toBe(3);
+    // A value equal to a break opens that step, as in `d3.bisectRight`.
+    expect(layout.data.map((d) => [d.key, d.step])).toEqual([
+      ["AC", 0],
+      ["SP", 2],
+      ["RJ", 2],
+    ]);
+  });
+
   it("keeps every tile, with or without data", () => {
     const layout = choroplethLayout(rows, config);
     expect(layout.tiles.size).toBe(27);

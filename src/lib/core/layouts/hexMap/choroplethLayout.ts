@@ -13,15 +13,23 @@ import {
 
 function resolveStepScale<D>(
   raw: D[],
-  { getValue, domain, steps }: ChoroplethLayoutConfig<D>,
+  { getValue, domain, steps, breaks }: ChoroplethLayoutConfig<D>,
 ) {
+  const [min = 0, max = 0] =
+    domain ?? (d3.extent(raw, getValue) as [number, number]);
+  const resolvedDomain: [number, number] = [min, max];
+  // Chosen cut points: one step below the first break, one per break after it.
+  if (breaks?.length) {
+    const stepScale = d3
+      .scaleThreshold<number, number>()
+      .domain([...breaks])
+      .range(d3.range(breaks.length + 1));
+    return { stepScale, steps: breaks.length + 1, domain: resolvedDomain };
+  }
   const count = Math.max(
     1,
     Math.round(steps ?? CHOROPLETH_COLOR_DEFAULTS.steps),
   );
-  const [min = 0, max = 0] =
-    domain ?? (d3.extent(raw, getValue) as [number, number]);
-  const resolvedDomain: [number, number] = [min, max];
   const stepScale = d3
     .scaleQuantize<number>()
     .domain(resolvedDomain)
