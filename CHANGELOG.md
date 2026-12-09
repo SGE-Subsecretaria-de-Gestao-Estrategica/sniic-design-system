@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [4.3.0] - 2026-12-09
 
 ### Added
 - **Eixo 6 charts**: `seriesColors` and `sequentialRamp` are exported. `seriesColors(palette, n)` is the colour each series takes when a chart gets no `colors` (`FitasRanqueadas`, `FaixasParticipacao`, `LinhasComparadas` with `colorBy: "series"`…); with `getPillarTheme(pillarId).palette` it lets an app paint legends, chips or tables outside the chart in the chart's colours, without copying the rule.
