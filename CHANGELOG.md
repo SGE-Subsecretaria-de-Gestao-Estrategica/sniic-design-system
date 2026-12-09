@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.4.0] - 2026-12-09
+
+### Added
+- **`MapaHexagonalClassesChart`** (*Mapa hexagonal por classes*): one value per UF on the hexagonal grid, each tile in the colour of its class on the pillar's sequential ramp, with the UF code and the value inside. Same props as `MapaUfChart` — `values: MapaUfValor[]`, `breaks`, `classLabels`, `formatValue` — and the same stages (`MAPA_CLASSES_STEPS`), so a host can swap one for the other; plus `legendCounts` and `regionGap`. `highlight` takes a UF code, a region (name or code) or a class label. Story and catalog card under *Território*.
+- **`choroplethLayout`**: `breaks` cuts the steps at chosen points (`breaks.length + 1` steps, a value equal to a break opening its step) instead of equal slices of the domain; `stepScale` is then a threshold scale.
+- **`<HexChoropleth>`**: `tileOpacity`, applied to the tile and its labels, as in `<HexCategorical>`.
+
 ## [4.3.0] - 2026-12-09
 
 ### Added

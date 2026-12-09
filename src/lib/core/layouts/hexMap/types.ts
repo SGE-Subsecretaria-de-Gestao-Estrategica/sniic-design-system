@@ -1,4 +1,4 @@
-import type { ScaleLinear, ScaleQuantize } from "d3";
+import type { ScaleLinear, ScaleQuantize, ScaleThreshold } from "d3";
 import type {
   LabelPlacement,
   LayoutBox,
@@ -164,8 +164,13 @@ export type ChoroplethLabelSpacing = ChoroplethSpacing;
 export type ChoroplethLayoutConfig<D> = BaseLayoutConfig<D> &
   Partial<ChoroplethSpacing> &
   ValueAccessor<D> & {
-    /** Number of colour steps the domain is cut into. Default 7. */
+    /** Number of colour steps the domain is cut into. Default 7. Ignored with `breaks`. */
     steps?: number;
+    /**
+     * Ascending lower bounds of every step above the first: steps at chosen cut
+     * points instead of equal slices of the domain. Gives `breaks.length + 1` steps.
+     */
+    breaks?: readonly number[];
     /** Default: the extent of the data. */
     domain?: [number, number];
   };
@@ -182,7 +187,8 @@ export type ChoroplethLayout<T> = LayoutBox & {
   tiles: Map<string, MapTile>;
   pathData: string;
   steps: number;
-  stepScale: ScaleQuantize<number>;
+  /** Equal slices of the domain, or a threshold scale with `breaks`. */
+  stepScale: ScaleQuantize<number> | ScaleThreshold<number, number>;
   domain: [number, number];
   /** UF name on a tile without data, tile-local. */
   emptyLabel: LabelPlacement;

@@ -35,6 +35,7 @@ export { default as BolhasMatrizChart } from './BolhasMatrizChart.svelte';
 export { default as TabelaBarrasChart } from './TabelaBarrasChart.svelte';
 export { default as CristasDensidadeChart } from './CristasDensidadeChart.svelte';
 export { default as MapaUfChart } from './MapaUfChart.svelte';
+export { default as MapaHexagonalClassesChart } from './MapaHexagonalClassesChart.svelte';
 export { default as MapaMunicipiosChart } from './MapaMunicipiosChart.svelte';
 export { default as MapaHexagonalChart } from './MapaHexagonalChart.svelte';
 export { default as MapaHexagonalLegenda } from './MapaHexagonalLegenda.svelte';
