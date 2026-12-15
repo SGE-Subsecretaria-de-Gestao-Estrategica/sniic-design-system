@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.5.0] - 2026-12-15
+
+### Added
+- **`BolhasMatrizChart`**: for a long series with one column per year. `labelPosition: 'below'` sets each value under the row's bubbles, centred on its column, instead of beside the bubble, so the columns can be narrow. Rows take `shares` (a second figure under the value — usually the share of the column's total — formatted by `formatShare`, and added to the tooltip and table), `color` (one fill for the row instead of the sequential ramp) and `group` (consecutive rows with the same group sit under one heading, with a rule above it). `omitZero` draws neither bubble nor label where the value is 0. A row's `note` now wraps in the gutter. All optional: without them the chart draws as before. Story *Série longa, com grupos*.
+
 ## [4.4.0] - 2026-12-09
 
 ### Added

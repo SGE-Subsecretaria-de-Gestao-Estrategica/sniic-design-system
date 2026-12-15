@@ -42,6 +42,25 @@
 
   const pct = (v: number) => `${v.toFixed(1).replace('.', ',')}%`;
   const etapas = BOLHAS_MATRIZ_STEPS;
+
+  const bi = (v: number) =>
+    v >= 1 ? `${v.toFixed(1).replace('.', ',')} bi` : `${Math.round(v * 1000)} mi`;
+  const serieAnos = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+  const serieValores: [string, string, string, number[]][] = [
+    ['Incentivo A', 'Indireto', '#5b5bd6', [1.2, 1.3, 1.4, 1.5, 1.2, 1.5, 1.8, 2.1, 3, 2.7]],
+    ['Incentivo B', 'Indireto', '#8f8fe8', [0.34, 0.42, 0.41, 0.33, 0.2, 0.2, 0.54, 0.38, 0.27, 0.44]],
+    ['Repasse emergencial', 'Direto', '#e85fb1', [0, 0, 0, 0, 3, 0, 0, 0, 0, 0]],
+    ['Repasse anual', 'Direto', '#e85fb1', [0, 0, 0, 0, 0, 0, 0, 3, 0.01, 2.3]],
+    ['Execução direta', 'Direto', '#d83a2f', [1.9, 2, 2.1, 1.8, 1.2, 1.4, 1.1, 3.1, 2.6, 2.9]]
+  ];
+  const totais = serieAnos.map((_, c) => serieValores.reduce((s, [, , , v]) => s + v[c], 0));
+  const serieLinhas = serieValores.map(([label, group, color, values]) => ({
+    label,
+    group,
+    color,
+    values,
+    shares: values.map((v, c) => (v ? (v / totais[c]) * 100 : null))
+  }));
 </script>
 
 <script lang="ts">
@@ -91,6 +110,27 @@
         {step}
         {highlight}
         title="Como cada grupo se distribui pelas classes"
+      />
+    </div>
+  {/snippet}
+</Story>
+
+<!-- Série longa: uma coluna por ano, valores sob as bolhas (`labelPosition: 'below'`), a participação
+     de cada linha no total do ano em `shares`, uma cor por linha e linhas em blocos (`group`). Zeros somem com `omitZero`. -->
+<Story name="Série longa, com grupos">
+  {#snippet template()}
+    <div style="max-width: 1100px;">
+      <BolhasMatrizChart
+        columns={serieAnos}
+        rows={serieLinhas}
+        formatValue={bi}
+        formatShare={(v) => `${Math.round(v)}%`}
+        labelPosition="below"
+        omitZero
+        rowLabel="Fonte"
+        title="Investimento por fonte de recurso"
+        subtitle="Valores anuais e participação (%) de cada fonte no total do ano"
+        source={FONTE}
       />
     </div>
   {/snippet}
