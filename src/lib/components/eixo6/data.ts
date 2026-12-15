@@ -133,6 +133,19 @@ export type BolhasMatrizLinha = {
 	/** Small line under the name — usually the row's base. */
 	note?: string;
 	values: number[];
+	/**
+	 * A second figure per column, in the order of `columns` — usually the
+	 * value's share of the column's total. Written under the value, in
+	 * `formatShare`; `null` leaves it out.
+	 */
+	shares?: (number | null)[];
+	/** One fill for the whole row, instead of the value on the sequential ramp. */
+	color?: string;
+	/**
+	 * Name of the block the row belongs to. Consecutive rows with the same
+	 * `group` sit under one heading, with a rule above it.
+	 */
+	group?: string;
 };
 
 /** One ridge of `CristasDensidadeChart`. */
